@@ -1,16 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import {
-  MapPin,
-  Bell,
-  LayoutDashboard,
-  Map,
-  Settings,
-  ChevronDown,
-  Plus,
-  X,
-} from "lucide-react";
+import { MapPin, Bell, ChevronDown, Plus, X } from "lucide-react";
 
 import LocationForm from "@/components/LocationForm";
 import LocationTable from "@/components/LocationTable";
@@ -59,44 +50,11 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f5f7fb]">
-      {/* Sidebar */}
-      <aside className="fixed left-0 top-0 hidden h-screen w-64 bg-[#17243a] text-white lg:block">
-        <div className="flex h-20 items-center gap-3 border-b border-white/10 px-6">
-          <div className="rounded-lg bg-blue-600 p-2">
-            <MapPin size={23} />
-          </div>
-
-          <div>
-            <h1 className="text-lg font-bold">LocationHub</h1>
-            <p className="text-xs text-gray-400">Management System</p>
-          </div>
-        </div>
-
-        <div className="p-5">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-gray-500">
-            Menu
-          </p>
-
-          <div className="flex items-center gap-3 rounded-lg bg-blue-600 px-4 py-3 text-sm font-medium">
-            <LayoutDashboard size={19} />
-            Dashboard
-          </div>
-
-        </div>
-
-        <div className="absolute bottom-5 left-5 right-5 rounded-xl bg-white/5 p-4">
-          <p className="text-sm font-semibold">LocationHub</p>
-          <p className="mt-1 text-xs text-gray-400">
-            Manage your location records easily.
-          </p>
-        </div>
-      </aside>
-
+    <div className="min-h-screen w-full bg-[#f5f7fb]">
       {/* Main Content */}
-      <main className="lg:ml-64">
+      <main className="min-h-screen w-full min-w-0">
         {/* Header */}
-        <header className="flex h-20 items-center justify-between border-b border-gray-200 bg-white px-5 md:px-8">
+        <header className="flex h-20 w-full items-center justify-between border-b border-gray-200 bg-white px-4 sm:px-6 lg:px-8">
           <div>
             <h2 className="text-xl font-bold text-gray-800">Dashboard</h2>
 
@@ -117,6 +75,7 @@ export default function Home() {
 
               <div className="hidden sm:block">
                 <p className="text-sm font-semibold text-gray-800">Admin</p>
+
                 <p className="text-xs text-gray-500">Administrator</p>
               </div>
 
@@ -126,8 +85,8 @@ export default function Home() {
         </header>
 
         {/* Dashboard Content */}
-        <div className="space-y-7 p-5 md:p-8">
-          {/* Welcome */}
+        <div className="w-full min-w-0 space-y-7 p-4 sm:p-6 lg:p-8">
+          {/* Welcome Section */}
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
               <h2 className="text-2xl font-bold text-gray-800">
@@ -141,7 +100,7 @@ export default function Home() {
 
             <button
               onClick={handleAddNew}
-              className="flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-700"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 sm:w-auto"
             >
               <Plus size={18} />
               Add New Location
@@ -149,14 +108,18 @@ export default function Home() {
           </div>
 
           {/* Statistics */}
-          <DashboardStats locations={locations} />
+          <div className="w-full min-w-0">
+            <DashboardStats locations={locations} />
+          </div>
 
           {/* Location Records */}
-          <LocationTable
-            onEdit={handleEdit}
-            refreshKey={refreshKey}
-            onDataChange={() => setRefreshKey((prev) => prev + 1)}
-          />
+          <div className="w-full min-w-0 overflow-x-auto">
+            <LocationTable
+              onEdit={handleEdit}
+              refreshKey={refreshKey}
+              onDataChange={() => setRefreshKey((prev) => prev + 1)}
+            />
+          </div>
         </div>
       </main>
 
